@@ -1,6 +1,1 @@
-Ht = ({ module: e, children: t }) => {
-  const { isAuthenticated: n, canAccessModule: r } = fr();
-  return n
-    ? r(e) ? <Fragment>{t}</Fragment> : <Navigate />
-    : <Navigate />;
-}
+globalThis.__BMG_CEAT_AUTH_STORE__?.getState?.()?.moduleAccess?.investimentos
