@@ -1,18 +1,30 @@
 (() => {
-const s = globalThis.BMG_CEAT_AUTH_STORE?.getState();
-return {
-moduloInvestimentos: s?.moduleAccess?.investimentos,
-operacoesInvestimentos: s?.permissionMatrix?.investimentos
-};
-})()
+  const state = globalThis.__BMG_CEAT_AUTH_STORE__?.getState?.();
 
-(() => {
-const s = globalThis.BMG_CEAT_AUTH_STORE?.getState();
+  if (!state) {
+    console.warn("Store de autorização não encontrada nesta página.");
+    return;
+  }
 
-if (!s) return { erro: "Store de autorização não encontrada" };
+  const access = state.moduleAccess ?? {};
+  const matrix = state.permissionMatrix ?? {};
+  const modules = [...new Set([
+    ...Object.keys(access),
+    ...Object.keys(matrix)
+  ])].sort();
 
-return JSON.parse(JSON.stringify({
-moduleAccess: s.moduleAccess ?? {},
-permissionMatrix: s.permissionMatrix ?? {}
-}));
+  const show = value =>
+    typeof value === "boolean" ? value : "não definido";
+
+  const rows = modules.map(module => ({
+    módulo: module,
+    acesso: show(access[module]),
+    leitura: show(matrix[module]?.read),
+    criação: show(matrix[module]?.create),
+    alteração: show(matrix[module]?.update),
+    exclusão: show(matrix[module]?.delete)
+  }));
+
+  console.table(rows);
+  return rows;
 })()
