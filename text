@@ -1,0 +1,18 @@
+(() => {
+const s = globalThis.BMG_CEAT_AUTH_STORE?.getState();
+return {
+moduloInvestimentos: s?.moduleAccess?.investimentos,
+operacoesInvestimentos: s?.permissionMatrix?.investimentos
+};
+})()
+
+(() => {
+const s = globalThis.BMG_CEAT_AUTH_STORE?.getState();
+
+if (!s) return { erro: "Store de autorização não encontrada" };
+
+return JSON.parse(JSON.stringify({
+moduleAccess: s.moduleAccess ?? {},
+permissionMatrix: s.permissionMatrix ?? {}
+}));
+})()
