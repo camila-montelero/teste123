@@ -1,1 +1,19 @@
 globalThis.__BMG_CEAT_AUTH_STORE__?.getState?.()?.moduleAccess?.investimentos
+
+
+(() => {
+  const s = globalThis.__BMG_CEAT_AUTH_STORE__?.getState?.();
+  if (!s) return "Store não encontrada";
+
+  const modulo = "investimentos";
+  const operacoes = s.permissionMatrix?.[modulo] ?? {};
+
+  console.table([{
+    modulo,
+    moduleAccess: s.moduleAccess?.[modulo],
+    read: operacoes.read,
+    create: operacoes.create,
+    update: operacoes.update,
+    delete: operacoes.delete
+  }]);
+})()
